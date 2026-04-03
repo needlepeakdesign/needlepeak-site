@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Needle Peak Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --paper: #f5f2ec;
+    --warm: #c8a96e;
+    --mid: #6b6560;
+    --light: #e8e4dc;
+    --accent: #2d4a3e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 242, 236, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(26,24,20,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.6; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--warm), transparent);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--warm);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--mid);
+    max-width: 440px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .hero-stat {
+    font-size: 13px;
+    color: var(--mid);
+    font-weight: 300;
+  }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  /* HERO RIGHT */
+  .hero-right {
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.15);
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.1);
+  }
+
+  .mountain-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    opacity: 0.07;
+  }
+
+  .hero-services {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-services-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(200,169,110,0.7);
+    margin-bottom: 20px;
+  }
+
+  .service-pill {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid rgba(245,242,236,0.15);
+    color: rgba(245,242,236,0.75);
+    font-size: 13px;
+    font-weight: 300;
+    margin: 4px 4px 4px 0;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .service-pill:hover {
+    border-color: var(--warm);
+    color: var(--warm);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 48px;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--paper); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+
+  .about-body p + p { margin-top: 20px; }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 1px solid var(--light);
+    padding-left: 40px;
+  }
+
+  .credential-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--light);
+  }
+  .credential-item:first-child { padding-top: 0; }
+
+  .credential-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .credential-role {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--mid);
+  }
+
+  /* SERVICES */
+  .services { background: var(--ink); color: var(--paper); }
+
+  .services .section-label { color: var(--warm); }
+  .services .section-label::after { background: rgba(245,242,236,0.1); }
+  .services h2 { color: var(--paper); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(245,242,236,0.08);
+    margin-top: 60px;
+    border: 1px solid rgba(245,242,236,0.08);
+  }
+
+  .service-card {
+    background: var(--ink);
+    padding: 40px 36px;
+    transition: background 0.25s;
+  }
+  .service-card:hover { background: #242019; }
+
+  .service-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--warm);
+    margin-bottom: 20px;
+    opacity: 0.6;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--paper);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,242,236,0.55);
+    line-height: 1.7;
+  }
+
+  /* APPROACH */
+  .approach { background: var(--light); }
+
+  .approach-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(26,24,20,0.08);
+    border: 1px solid rgba(26,24,20,0.08);
+    margin-top: 48px;
+  }
+
+  .approach-item {
+    background: var(--light);
+    padding: 32px 36px;
+  }
+
+  .approach-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .approach-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--paper); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+
+  .contact h2 { margin-bottom: 16px; }
+
+  .contact-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--mid);
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--warm);
+    padding-bottom: 6px;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); }
+
+  .contact-details { display: none; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--mid);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(26,24,20,0.3);
+    font-weight: 300;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .eyebrow { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.25s; }
+  .hero-body { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .hero-left { padding: 80px 24px 60px; }
+    .hero-left::after { display: none; }
+    .hero-right { min-height: 320px; padding: 40px 24px; }
+
+    .about-grid,
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+
+    .credentials { border-left: none; padding-left: 0; border-top: 1px solid var(--light); padding-top: 32px; }
+    .contact-details { border-left: none; padding-left: 0; border-top: 1px solid var(--light); padding-top: 24px; }
+
+    .services-grid { grid-template-columns: 1fr; }
+
+    .approach-step { grid-template-columns: 48px 1fr; gap: 20px; }
+    .step-body { grid-column: 2; }
+
+    section { padding: 72px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Needle Peak Design</a>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="eyebrow">UX Strategy &amp; Consulting</div>
+    <h1>Simpler tools.<br><em>Sharper</em> strategy.<br>Real results.</h1>
+    <p class="hero-body">Needle Peak Design helps SaaS and e-commerce companies make their products faster, clearer, and easier to use — without adding more noise.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a conversation</a>
+      <div class="hero-stat">
+        <strong>25+</strong>
+        years in UX &amp; product strategy
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="mountain-mark" width="320" height="260" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M160 20L280 240H40L160 20Z" stroke="#f5f2ec" stroke-width="2" fill="none"/>
+      <path d="M160 20L220 140L160 110L100 140L160 20Z" stroke="#f5f2ec" stroke-width="1.5" fill="rgba(245,242,236,0.05)"/>
+    </svg>
+    <div class="hero-services">
+      <div class="hero-services-label">Areas of focus</div>
+      <span class="service-pill">UX Audits</span>
+      <span class="service-pill">E-commerce Systems</span>
+      <span class="service-pill">SaaS Strategy</span>
+      <span class="service-pill">Seller Tools</span>
+      <span class="service-pill">Workshop Facilitation</span>
+      <span class="service-pill">Fractional Design Leadership</span>
+      <span class="service-pill">Data-Informed Product Decisions</span>
+      <span class="service-pill">Competitive Benchmarking</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <div class="about-grid">
+      <div>
+        <h2>Senior-level thinking.<br>Without the overhead.</h2>
+        <div class="about-body">
+          <p>Needle Peak Design helps SaaS and e-commerce companies solve complex problems with clear, actionable strategies. The focus is always on efficiency: simplifying workflows, cutting noise, and guiding teams toward the decisions that actually move the needle.</p>
+          <p>With deep roots in marketplace design — especially seller and brand tools — and Amazon-honed rigor for connecting UX to business outcomes, Needle Peak brings a rare combination of strategic clarity and hands-on execution.</p>
+          <p>Whether working with a startup that needs to stay focused or a large enterprise that needs its systems untangled, the approach is the same: find the real problem first, then solve only that.</p>
+        </div>
+      </div>
+      <div class="credentials">
+        <div class="credential-item">
+          <div class="credential-name">Amazon</div>
+          <div class="credential-role">E-commerce UX &amp; Design Strategy</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-name">IDEO</div>
+          <div class="credential-role">Experience Design &amp; Consumer Research</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-name">Startups &amp; Nonprofits</div>
+          <div class="credential-role">Design Leadership &amp; Product Strategy</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-name">B2B Enterprise SaaS</div>
+          <div class="credential-role">25+ years of focused UX practice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-label">What we do</div>
+    <h2>Focused work.<br>Tangible outcomes.</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-title">UX Audits &amp; Assessments</div>
+        <div class="service-desc">Uncover what's working, what's broken, and what to fix first. Fast, high-impact, and framed around your business goals.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-title">Strategy &amp; Roadmapping</div>
+        <div class="service-desc">Align teams on the right problems and a clear path forward. Delivered in documents and Miro — built to influence decisions, not just decorate walls.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-title">Workshop Facilitation</div>
+        <div class="service-desc">Structured sessions that move teams from scattered opinions to clear priorities. Designed for leadership and cross-functional groups.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-title">Fractional Design Leadership</div>
+        <div class="service-desc">Senior-level UX leadership on a project or retainer basis. Embedded as a strategic partner — not a vendor.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-title">E-commerce &amp; Marketplace UX</div>
+        <div class="service-desc">Deep expertise in buyer and seller experiences, listing tools, catalog systems, and checkout flows. Built on years inside the world's largest marketplaces.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="section-inner">
+    <div class="section-label">How it works</div>
+    <h2>A direct path<br>from problem to outcome.</h2>
+    <div class="approach-list">
+      <div class="approach-item">
+        <div class="approach-title">Diagnose fast</div>
+        <div class="approach-body">The first conversation is a working session, not a sales call — pointed questions, honest observations, a clear read on where the real pressure is.</div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-title">Find the right problem</div>
+        <div class="approach-body">Most teams are solving the wrong thing. The focus is on identifying the core issue before expanding scope.</div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-title">Deliver something usable</div>
+        <div class="approach-body">Work lives in documents and Miro boards that leadership can act on — clear audits, sharp strategies, insights that travel well inside an org.</div>
+      </div>
+      <div class="approach-item">
+        <div class="approach-title">Stay until it lands</div>
+        <div class="approach-body">Engagements don't end at delivery. The goal is a team that can move forward with confidence.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-inner" style="grid-template-columns: 1fr;">
+      <div>
+        <div class="section-label">Contact</div>
+        <h2>Let's talk about<br>what you're building.</h2>
+        <p class="contact-sub">Most engagements start with a single conversation. No pitch decks required — just a clear problem and a willingness to look at it honestly.</p>
+        <a href="mailto:hello@needlepeak.com" class="contact-link">hello@needlepeak.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <d
